@@ -1,0 +1,25 @@
+name = "Earthquakes"
+symbol = "waveform.path.ecg"
+tint = "teal"
+
+[api]
+base = "https://earthquake.usgs.gov/earthquakes/feed/v1.0"
+
+[fetch]
+path = "/summary/4.5_day.geojson"   # magnitude 4.5 and up, the past day
+every = 600
+items = "features"
+
+[view]
+title = "Earthquakes"
+subtitle = "Magnitude 4.5 and up, past day"
+value = ""
+link = "https://earthquake.usgs.gov/earthquakes/map/"
+show = "open"
+
+[view.row]
+id = "{id}"
+text = "{properties.place}"
+tag = "{properties.mag}"
+tag_tint = "teal"
+link = "{properties.url}"

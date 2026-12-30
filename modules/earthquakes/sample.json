@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "id": "x1",
+      "properties": {
+        "place": "88 km S of Lata, Solomon Islands",
+        "mag": 5.1,
+        "url": "https://earthquake.usgs.gov/earthquakes/map/"
+      }
+    },
+    {
+      "id": "x2",
+      "properties": {
+        "place": "112 km SW of Bengkulu, Indonesia",
+        "mag": 4.9,
+        "url": "https://earthquake.usgs.gov/earthquakes/map/"
+      }
+    },
+    {
+      "id": "x3",
+      "properties": {
+        "place": "41 km E of Hachinohe, Japan",
+        "mag": 4.6,
+        "url": "https://earthquake.usgs.gov/earthquakes/map/"
+      }
+    }
+  ]
+}

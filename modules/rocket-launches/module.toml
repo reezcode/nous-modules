@@ -1,0 +1,23 @@
+name = "Rocket Launches"
+symbol = "moon.stars.fill"
+tint = "#8C7BFF"
+
+[api]
+base = "https://ll.thespacedevs.com/2.3.0"
+
+[fetch]
+path = "/launches/upcoming/?limit=8&mode=list"
+every = 3600        # the API allows 15 reads an hour
+items = "results"
+
+[view]
+title = "Rocket Launches"
+subtitle = "Next in the sky"
+value = ""
+show = "open"
+
+[view.row]
+id = "{id}"
+text = "{name}"
+tag = "{net|until}"
+tag_tint = "#A99CFF"

@@ -1,0 +1,4 @@
+line = "Speaks up when GitHub has an outage, and is quiet otherwise."
+author = "reezcode"
+version = 1
+nous = "0.1.0"

@@ -1,0 +1,27 @@
+name = "Lobsters"
+symbol = "flame.fill"
+tint = "#D8433B"
+
+[api]
+base = "https://lobste.rs"
+
+[fetch]
+path = "/hottest.json"
+every = 1800
+items = ""          # the answer is the list itself
+
+[view]
+title = "Lobsters"
+subtitle = "What's hot"
+value = ""
+link = "https://lobste.rs"
+show = "open"
+max = 15
+rows = 5
+
+[view.row]
+id = "{short_id}"
+text = "{title}"
+tag = "{score}"
+tag_tint = "#F0857E"
+link = "{short_id_url}"

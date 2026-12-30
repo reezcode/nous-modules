@@ -1,0 +1,24 @@
+{
+  "hits": [
+    {
+      "objectID": "1",
+      "title": "Show HN: A tiny island for the notch",
+      "points": 412
+    },
+    {
+      "objectID": "2",
+      "title": "How fast is a modern laptop's memory?",
+      "points": 286
+    },
+    {
+      "objectID": "3",
+      "title": "The quiet joy of small tools",
+      "points": 198
+    },
+    {
+      "objectID": "4",
+      "title": "Writing a renderer in a weekend",
+      "points": 121
+    }
+  ]
+}

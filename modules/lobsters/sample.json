@@ -1,0 +1,26 @@
+[
+  {
+    "short_id": "a",
+    "title": "A fresh look at B-trees",
+    "score": 64,
+    "short_id_url": "https://lobste.rs"
+  },
+  {
+    "short_id": "b",
+    "title": "What I learned from writing a debugger",
+    "score": 51,
+    "short_id_url": "https://lobste.rs"
+  },
+  {
+    "short_id": "c",
+    "title": "Fonts on the terminal, properly",
+    "score": 37,
+    "short_id_url": "https://lobste.rs"
+  },
+  {
+    "short_id": "d",
+    "title": "Rust in the boot sector",
+    "score": 29,
+    "short_id_url": "https://lobste.rs"
+  }
+]

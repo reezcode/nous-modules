@@ -1,0 +1,27 @@
+# Only in the notch while something is wrong at GitHub.
+
+name = "GitHub Status"
+symbol = "exclamationmark.icloud.fill"
+tint = "yellow"
+
+[api]
+base = "https://www.githubstatus.com/api/v2"
+
+[fetch]
+path = "/incidents/unresolved.json"
+every = 300
+items = "incidents"
+
+[view]
+title = "GitHub Status"
+subtitle = "{count} open incidents"
+link = "https://www.githubstatus.com"
+notify = true
+
+[view.row]
+id = "{id}"
+text = "{name}"
+tag = "{impact}"
+tag_tint = "secondary"
+tints = { critical = "red", major = "orange", minor = "yellow" }
+link = "{shortlink}"

@@ -1,0 +1,16 @@
+{
+  "incidents": [
+    {
+      "id": "a1",
+      "name": "Delays in starting Actions jobs",
+      "impact": "major",
+      "shortlink": "https://www.githubstatus.com"
+    },
+    {
+      "id": "b2",
+      "name": "Slow page loads for some users",
+      "impact": "minor",
+      "shortlink": "https://www.githubstatus.com"
+    }
+  ]
+}

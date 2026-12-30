@@ -1,0 +1,26 @@
+name = "Hacker News"
+symbol = "newspaper.fill"
+tint = "#FF6600"
+
+[api]
+base = "https://hn.algolia.com/api/v1"
+
+[fetch]
+path = "/search?tags=front_page&hitsPerPage=15"
+every = 900
+items = "hits"
+
+[view]
+title = "Hacker News"
+subtitle = "The front page"
+value = ""
+link = "https://news.ycombinator.com"
+show = "open"       # a page to swipe to, never beside the notch
+rows = 5
+
+[view.row]
+id = "{objectID}"
+text = "{title}"
+tag = "{points}"
+tag_tint = "#FF9A56"
+link = "https://news.ycombinator.com/item?id={objectID}"

@@ -1,0 +1,39 @@
+# Pull requests waiting for your review, beside the notch.
+#
+# Install: copy this folder to ~/Library/Application Support/Nous/modules/github
+# Key:     Nous menu › Modules › GitHub › Set Key…  (a fine-grained personal access token
+#          with read access to pull requests on the repositories you review)
+
+name = "GitHub"
+symbol = "arrow.triangle.pull"
+tint = "purple"
+key = "personal access token"
+key_help = "https://github.com/settings/personal-access-tokens/new"
+
+[api]
+base = "https://api.github.com"
+
+[api.headers]
+Authorization = "Bearer {key}"
+Accept = "application/vnd.github+json"
+X-GitHub-Api-Version = "2022-11-28"
+
+[fetch]
+path = "/search/issues?q=is:open+is:pr+review-requested:@me+archived:false&sort=updated&per_page=30"
+every = 300          # seconds
+items = "items"      # where the rows are in the answer
+
+[view]
+title = "Reviews"
+subtitle = "{count} pull requests waiting for you"
+value = "{count}"
+link = "https://github.com/pulls/review-requested"
+notify = true        # an alert when a new one comes in
+
+[view.row]
+id = "{id}"
+text = "{title}"
+tag = "{repository_url|last}"
+tag_tint = "purple"
+link = "{html_url}"
+click = "open"
