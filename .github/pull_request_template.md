@@ -1,8 +1,12 @@
-**What it shows**, and for whom:
+## Description
 
-**Its API's documentation**, and its limits:
+What the module shows, or what this change does:
 
-- [ ] I tried it in Nous
-- [ ] `python3 tools/check.py` finds no problems
-- [ ] `sample.json` holds made-up data, not mine
-- [ ] A change to a module raises its `version`
+API documentation and rate limits:
+
+## Checklist
+
+- [ ] The module works in Nous.
+- [ ] `python3 tools/check.py` reports no problems.
+- [ ] `sample.json` contains only made-up data.
+- [ ] For a change to an existing module: `version` is increased.

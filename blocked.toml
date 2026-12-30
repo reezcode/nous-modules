@@ -1,6 +1,6 @@
-# Modules found to be bad. Nous turns them off wherever they are installed, at its next check.
+# Blocked modules. Nous turns them off on all Macs at the next check.
 #
 # [[blocked]]
 # id = "some-module"
-# through = 3                  # this version and every one before it
-# why = "It sent keys elsewhere."   # shown to the people who have it
+# through = 3                      # blocks this version and all earlier versions
+# why = "It sent keys elsewhere."  # shown to users who have the module installed

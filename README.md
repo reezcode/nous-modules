@@ -1,60 +1,95 @@
 # Nous modules
 
-The modules in the **Nous Store**. [Nous](https://github.com/reezcode/nous-releases) is a Dynamic Island for the Mac's notch. A module reads one app or site through its API and gives it a page in the island.
+This repository contains the modules in the Nous Store. [Nous](https://github.com/reezcode/nous-releases) is a Dynamic Island for the MacBook notch. A module reads the API of an app or site and shows the result on a page in the island.
 
-You don't need this repository to use them: in Nous, open the menu bar item and choose **Nous Store…**
+To install a module, open Nous and choose **Nous Store…** from the menu bar. You do not need to download anything from this repository.
 
-| Module | Shows | Key |
+## Available modules
+
+| Module | Shows | Key required |
 | --- | --- | --- |
-| [GitHub](modules/github) | Pull requests waiting for your review | yes |
-| [GitHub Status](modules/github-status) | Open incidents at GitHub, only while there are any | no |
-| [Hacker News](modules/hacker-news) | The front page | no |
-| [Lobsters](modules/lobsters) | What's hot on lobste.rs | no |
-| [Earthquakes](modules/earthquakes) | The day's larger earthquakes, from the USGS | no |
-| [Rocket Launches](modules/rocket-launches) | The next launches | no |
+| [Earthquakes](modules/earthquakes) | Earthquakes of magnitude 4.5 and above in the past day, from the USGS | No |
+| [GitHub](modules/github) | Pull requests waiting for your review | Yes |
+| [GitHub Status](modules/github-status) | Open incidents at GitHub. Hidden when there are none | No |
+| [Hacker News](modules/hacker-news) | The front page | No |
+| [Lobsters](modules/lobsters) | The hottest stories on lobste.rs | No |
+| [Rocket Launches](modules/rocket-launches) | Upcoming launches | No |
 
-## Add one
+## Add a module
 
-A module is a text file. There is no code in it.
+A module consists of three text files and contains no code.
 
-1. Fork this repository and make a folder in `modules/`. Its name is the module's id: lowercase letters, digits, `-` and `_`.
-2. Put three files in it:
-   - **`module.toml`** says which API to read and how the answer becomes rows. [FORMAT.md](FORMAT.md) explains it.
-   - **`store.toml`** is its card in the store:
+1. Fork this repository.
+2. Create the folder `modules/<id>`. The ID can contain lowercase letters, digits, `-` and `_`, up to 32 characters.
+3. Add these files to the folder:
 
-     ```toml
-     line = "Pull requests waiting for your review."   # one line, 80 characters at most
-     author = "your-github-name"
-     version = 1
-     nous = "0.1.0"                                    # the oldest Nous it works with
-     ```
+   | File | Contents |
+   | --- | --- |
+   | `module.toml` | The API to read and how to show the response. See the [format reference](FORMAT.md) |
+   | `store.toml` | The information shown in the store. See [`store.toml`](#storetoml) |
+   | `sample.json` | A sample API response. See [`sample.json`](#samplejson) |
 
-   - **`sample.json`** is an answer from the API with 1 to 6 made-up rows, and only the fields the module uses. The store shows it in the notch before anyone installs the module. Never put your own data in it. A time can be counted from now, so that it doesn't grow old: `"-5m"`, `"+3h"`, `"+2d"`.
-3. Try it in Nous: copy the folder to `~/Library/Application Support/Nous/modules/`, then choose **Modules › Reload Modules** in the menu bar.
-4. Check it: `python3 tools/check.py` (Python 3.11 or later, nothing to install).
-5. Open a pull request.
+4. Test the module in Nous. Copy the folder to `~/Library/Application Support/Nous/modules/`, and choose **Modules > Reload Modules** from the menu bar.
+5. Run the checks. They require Python 3.11 or later and no other packages:
 
-To change a module, do the same and raise `version` in its `store.toml`.
+   ```sh
+   python3 tools/check.py
+   ```
 
-### What is accepted
+6. Open a pull request.
 
-- It reads a public API over HTTPS, and only what it says it reads.
-- It needs no more rights than it uses. If people have to make a key, `key_help` leads to the page where they do, and a read-only key is enough unless the module changes things.
-- Its `every` respects the API's limits.
-- It is useful to more people than its author, and its name doesn't pretend to be official.
-- Modules that run a program (`run = …`) aren't accepted. They work in Nous, but only from your own Mac.
+### `store.toml`
 
-By opening a pull request you agree that your module is under this repository's [MIT license](LICENSE).
+```toml
+line = "Pull requests waiting for your review."
+author = "your-github-name"
+version = 1
+nous = "0.1.0"
+```
 
-## How it reaches people
+| Field | Description |
+| --- | --- |
+| `line` | Description of the module, up to 80 characters |
+| `author` | Your GitHub user name |
+| `version` | Whole number, starting at 1 |
+| `nous` | The earliest version of Nous that the module works with |
 
-When a pull request is merged, a workflow puts every module into one file, signs it, and publishes it. Nous reads that file once a day and when the store opens. It takes the file only if the signature is right.
+### `sample.json`
 
-- **Updates to wording and looks** install by themselves.
-- **Updates that may do more wait for a yes.** A different API address, another way of sending the key, a new action or a link to another site is shown to the person first. Until they agree, the version they have keeps working.
-- **A module someone edited by hand** is theirs, and is never overwritten.
-- **A bad module is turned off** everywhere by listing it in [`blocked.toml`](blocked.toml).
+The store uses this file to preview the module before it is installed.
+
+- Use the same structure as the API response, with 1 to 6 rows.
+- Include only the fields that the module uses.
+- Use made-up data. Do not include personal data or keys.
+- For times, you can use an offset from the current time, such as `"-5m"`, `"+3h"` or `"+2d"`.
+
+## Update a module
+
+Change the files, increase `version` in `store.toml`, and open a pull request.
+
+## Requirements for modules
+
+- The module uses a public API over HTTPS and reads only the data that it describes.
+- The refresh interval (`every`) is within the limits of the API.
+- If the module requires a key, `key_help` links to the page where users create it. Request the minimum access, and read-only access where possible.
+- The module is useful to other users, and its name does not suggest that it is official.
+- The module does not run programs. Nous supports script modules (`run`), but the store does not accept them.
+
+By opening a pull request, you agree to publish your contribution under the [MIT License](LICENSE).
+
+## How modules are published
+
+When a pull request is merged, a workflow combines all modules into a signed index and publishes it on GitHub Pages. Nous downloads the index once a day and when the store opens, and rejects it if the signature is not valid.
+
+| Change | What happens on installed copies |
+| --- | --- |
+| Text or appearance | The update installs automatically |
+| API address, how the key is sent, actions, or sites that open | The update waits for the user's approval. The installed version keeps working |
+| The module is listed in [`blocked.toml`](blocked.toml) | Nous turns the module off |
+
+Modules that a user has edited are not updated.
 
 ## Report a problem
 
-If a module does something it shouldn't, use **Security › Report a vulnerability** so that it can be blocked before it is widely known. For anything else, open an issue.
+- **Security problem:** use **Security > Report a vulnerability**. Do not open a public issue.
+- **Other problems:** open an issue.
